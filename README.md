@@ -8,10 +8,11 @@ React + TypeScript warehouse workspace.
 
 ## Implemented scope
 
-Slice 4 provides accessible login, a fetch API client, restored sessions and
-responsive role-aware navigation. Warehouse, shuttle, dashboard and user pages
-are labelled **Pending**. Stock operations, charts, user administration,
-server-active-indicator and hosting are not implemented in this slice.
+Slices 4–7 provide login/restored sessions, role-aware navigation, the connected
+warehouse map/details, transactional Load/Unload dialogs, persisted shuttle
+status and an admin/auditor dashboard. Live counts are separate from seven
+labelled reproducible history samples. User administration is **Pending**.
+server-active-indicator and hosting remain unimplemented.
 
 The API supplies one opaque token per account with eight-hour absolute expiry.
 The UI stores token/expiry in same-tab `sessionStorage`, then calls
@@ -65,7 +66,8 @@ Playwright `webServer`. Use a dedicated local evaluation database, migrated and
 seeded with all six `EVAL_ADMIN_*`, `EVAL_AUDITOR_*`, `EVAL_TECHNICIAN_*` username/
 password values. Supply the same six variables to the test shell; never use
 hosted passwords or a shared live database. Tests log in/out normally, replacing
-tokens for their supplied accounts, and do not create/reset warehouse data.
+tokens for their supplied accounts. Warehouse tests use unique records,
+starting counts and cleanup of test-owned pallets; they never reset the database.
 
 ```sh
 npx playwright install chromium
@@ -104,9 +106,29 @@ A separate controlled-age check changed only a token in that owned test database
 the real API returned `token_expired`, and browser reload cleared session state
 without showing protected content.
 
-Full warehouse/integrity integration, timeouts as a distinct browser scenario,
-PostgreSQL, screen-reader
-testing, a full evaluator reproduction and hosted browser behavior remain gaps.
+**Slices 5–7 results:** the expanded suite passed **16 Chromium tests** with
+no failures or skips in 21.4 seconds against the real local API and an isolated
+SQLite file. Five warehouse/dashboard checks add real Load/details/Unload with
+API persistence assertions, Cancel/Escape, layouts at 320/768/1024/1440px,
+other-account changes within five seconds, auditor mutation controls, failed
+stock-read recovery and a real committed load whose response is dropped.
+That lost-response check observes refresh and exactly one write/revision change;
+no request is replayed. Dashboard checks assert the seven exact dated samples
+and separate live counts. A preceding 15-test warehouse/session run also passed.
+The five warehouse/dashboard tests also passed against the same changed database
+without reseeding (12.1 seconds). A final full run passed all 16 in 19.4 seconds
+after removing a fixed seeded-B2 assumption; only the permanent A1 structure
+is required to establish that the map is loaded.
+TypeScript and the production build passed with Radix Dialog 1.3.1.
+
+Focused source review corrected stale-response handling, pending intent loss
+across retryable session gates, validation-field feedback and modal focus
+restoration. An agent-browser accessibility-tree inspection and warehouse
+screenshot supported review; no full accessibility audit is claimed.
+
+Administration/reset races, comprehensive uncertain-response combinations,
+a distinct timeout browser case, PostgreSQL, screen-reader testing, full
+evaluator reproduction and hosted browser behavior remain gaps.
 The expiry browser check is supplemental to the repeatable 11-test suite;
 backend controlled-expiry checks are recorded in the API README. Demo usernames
 and hosted URLs/password delivery will be documented when hosting is authorized;

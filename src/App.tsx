@@ -1,7 +1,10 @@
 import { useEffect, useRef, type FormEvent } from 'react';
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { useAuth } from './AuthProvider';
+import { DashboardPage } from './DashboardPage';
 import type { Role } from './types';
+import { WarehousePage } from './WarehousePage';
+import { ShuttlePage } from './ShuttlePage';
 
 const roleLabel = { admin: 'Admin', auditor: 'Auditor', technician: 'Technician' };
 const routes = [
@@ -105,9 +108,9 @@ export function App() {
       {gated ? <SessionGate /> : <Routes>
         <Route path="/login" element={<Login />} />
         <Route element={<Protected />}>
-          <Route path="/warehouse" element={<PendingPage name="Warehouse" />} />
-          <Route path="/shuttle" element={<PendingPage name="Shuttle" />} />
-          <Route element={<Protected roles={['admin', 'auditor']} />}><Route path="/dashboard" element={<PendingPage name="Dashboard" />} /></Route>
+          <Route path="/warehouse" element={<WarehousePage />} />
+          <Route path="/shuttle" element={<ShuttlePage />} />
+          <Route element={<Protected roles={['admin', 'auditor']} />}><Route path="/dashboard" element={<DashboardPage />} /></Route>
           <Route element={<Protected roles={['admin']} />}><Route path="/users" element={<PendingPage name="Users" />} /></Route>
         </Route>
         <Route path="*" element={<Navigate to={user ? '/warehouse' : '/login'} replace />} />

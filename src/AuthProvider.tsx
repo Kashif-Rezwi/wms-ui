@@ -7,9 +7,11 @@ import { isUser } from './types';
 interface Auth {
   session: Session;
   hasToken: boolean;
+  sessionGeneration: number;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
   validate: () => Promise<void>;
+  request: <T>(path: string, options?: { method?: string; body?: unknown; signal?: AbortSignal }) => Promise<T>;
 }
 const Context = createContext<Auth | null>(null);
 const signedOut = (message = ''): Session => ({ status: 'signedOut', user: null, message, expiresAt: null });
@@ -92,6 +94,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, [clear]);
 
+  const request = useCallback(async <T,>(path: string, options: { method?: string; body?: unknown; signal?: AbortSignal } = {}): Promise<T> => {
+    const captured = stored.current;
+    const version = generation.current;
+    if (!captured) throw new ApiError('Sign in again.', 401, 'not_authenticated');
+    try {
+      const value = await apiRequest<T>(path, { ...options, token: captured.token });
+      if (version !== generation.current) throw new ApiError('This session changed.', 0, 'obsolete_session');
+      return value;
+    } catch (error) {
+      if (version !== generation.current) throw new ApiError('This session changed.', 0, 'obsolete_session');
+      if (error instanceof ApiError && error.status === 401) clear('Your session has ended. Sign in again.');
+      if (error instanceof ApiError && error.status === 403) void validate();
+      throw error;
+    }
+  }, [clear, validate]);
+
   useEffect(() => { void validate(); return () => { generation.current += 1; pending.current?.abort(); }; }, [validate]);
   useEffect(() => {
     if (session.status !== 'authenticated') return;
@@ -102,7 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, [session.status, validate]);
 
-  return <Context.Provider value={{ session, hasToken: !!stored.current, login, logout, validate }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ session, hasToken: !!stored.current, sessionGeneration: generation.current, login, logout, validate, request }}>{children}</Context.Provider>;
 }
 
 export function useAuth() {

@@ -31,8 +31,8 @@ Codex also implemented the API foundation, atomic seed, probes, opaque-token
 authentication and current-role checks, and authored their backend tests.
 Corrections included preserving matching seed password hashes and repairing a
 database-error test fixture without weakening assertions. The API README
-records 51 passing backend tests and isolated CLI/HTTP evidence, with PostgreSQL,
-reset/admin races and business APIs still unverified.
+records the earlier 51-test authentication suite and isolated CLI/HTTP evidence;
+subsequent warehouse/dashboard assistance and checks are recorded below.
 
 ## UI foundation and restored sessions
 
@@ -71,6 +71,30 @@ was stopped with one interrupted and seven unrun tests. Giving its busy-port
 probe a separate optimizer cache resolved the failure. The final 11-test run
 passed with assertions intact, including return to an allowed requested route.
 
+## Connected warehouse and dashboard
+
+Codex and parallel agents implemented coherent warehouse/shuttle API endpoints,
+transactional stock operations, connected React map/details and Radix dialogs,
+visible-session refresh and the live/sample dashboard. Agents independently
+reviewed integrity and affected UI using the selected frontend skills. The
+implementation follows the agreed contracts; no external application template
+was reused. Radix Dialog 1.3.1 supplies reusable modal behavior.
+
+Corrections preserved entered values after validation errors, required an
+explicit new intent after conflict/uncertainty, compared refreshed stock with
+original intent without claiming causation, retained pending operation knowledge
+across temporary identity failures and restored focus after dialog dismissal.
+Codex authored the backend and browser checks: 64 backend tests passed, plus
+an independent file-SQLite contention rehearsal with one success/one conflict
+and exactly one stock change. All 16 real-API Chromium tests passed, including
+persisted Load/Unload, another account's update, stale reads, dropped committed
+write response and exact labelled dashboard samples. The UTC-rollover backend
+check verifies date stability. The five new browser tests passed again without
+reseeding; after removing a fixed seeded-pallet assumption, the full 16-test
+suite passed again in 19.4 seconds. TypeScript/build and focused source review passed.
+Administration was not started because its implementation/race verification
+could not fit the pre-deadline feature cutoff; no completion is claimed.
+
 ## Reuse and remaining uncertainty
 
 No application template or another candidate's solution was copied. React,
@@ -81,8 +105,8 @@ is selected for later reachability-only integration; it is not installed or
 integrated here. When used, disclose the library as prior work and identify the
 new WMS integration separately.
 
-This is a partial application. Warehouse/shuttle/dashboard/admin workflows,
-PostgreSQL runtime checks, full evaluator reproduction, a separate timeout
+This is a partial application. Administration/reset workflows, PostgreSQL
+runtime checks, full evaluator reproduction, a separate timeout
 browser case, screen-reader use and hosted deployment remain unverified.
 Backend controlled expiry is tested separately. Browser sessions were exercised
 with installed Chrome for Testing 151, not a fresh evaluator-installed browser.

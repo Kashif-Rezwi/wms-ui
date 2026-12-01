@@ -73,3 +73,49 @@ form .primary { margin-top: 1rem; }
   .site-footer { padding: 1.5rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Warehouse controls share the existing workbench palette and focus treatment. */
+select { font: inherit; min-height: 46px; width: 100%; padding: .625rem; background: white; color: var(--ink); border: 1px solid #829c8a; border-radius: .375rem; }
+.freshness { display: flex; gap: .75rem 1.5rem; align-items: center; flex-wrap: wrap; color: var(--muted); margin: 0 0 1rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.warehouse-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; }
+.warehouse-layout h2 { font-size: 1.375rem; }
+.legend { color: var(--muted); font-size: .8125rem; }
+.warehouse-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.location { min-width: 0; min-height: 76px; padding: .5rem .25rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .25rem; }
+.location strong { font-size: 1rem; }
+.location span { font-size: .6875rem; }
+.location.free { background: #e2f2df; color: #23491c; border-color: #6b9460; }
+.location.occupied { background: #f9e2e0; color: #782c25; border-color: #bc7771; }
+.location.transfer { background: #e2eaf5; color: #24496c; border-color: #7391af; }
+.location:hover { filter: brightness(.94); }
+.location[aria-pressed='true'] { box-shadow: inset 0 0 0 3px currentColor; }
+dl { margin: 0 0 1.5rem; }
+dt { color: var(--muted); font-size: .8125rem; margin: 1rem 0 .25rem; }
+dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.notice p:last-child { margin-bottom: 0; }
+.dialog-overlay { position: fixed; inset: 0; z-index: 30; background: rgb(15 29 23 / .6); }
+.stock-dialog { position: fixed; z-index: 31; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; background: white; border: 1px solid var(--line); border-radius: .5rem; padding: 1.5rem; }
+.stock-dialog h2 { font-size: 1.625rem; }
+.stock-dialog p { font-size: .875rem; }
+.form-field { display: flex; flex-direction: column; gap: .5rem; }
+.dialog-actions { position: sticky; bottom: -1.5rem; background: white; padding: 1rem 0; margin-top: .5rem; }
+.dialog-actions .primary { margin: 0; }
+@media (max-width: 850px) { .warehouse-layout { grid-template-columns: 1fr; } }
+@media (max-width: 420px) {
+  .map-panel { padding: .75rem; }
+  .warehouse-map { gap: .25rem; }
+  .location { min-height: 66px; }
+  .location span { font-size: .625rem; }
+  .section-heading { flex-wrap: wrap; }
+}
+
+.field-error { color: #782c25; font-size: .8125rem; margin: 0; }
+
+.live-counts { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; }
+.history-panel { margin-top: 1.5rem; }
+.history-chart { width: 100%; max-width: 760px; height: auto; display: block; }
+.history-chart text { font-size: 13px; fill: var(--ink); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); margin-bottom: .75rem; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; }

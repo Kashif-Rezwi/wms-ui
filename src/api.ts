@@ -3,7 +3,7 @@ export const API_BASE_URL = __API_BASE_URL__;
 
 export class ApiError extends Error {
   constructor(message: string, public status = 0, public code = 'network_error',
-              public retryAfter: string | null = null) { super(message); }
+              public retryAfter: string | null = null, public fields: Record<string, string[]> | null = null) { super(message); }
 }
 
 export async function apiRequest<T>(path: string, options: {
@@ -28,7 +28,7 @@ export async function apiRequest<T>(path: string, options: {
     const json = response.status === 204 ? null : await response.json().catch(() => null);
     if (!response.ok) {
       throw new ApiError(json?.error?.message || 'The request could not be completed. Try again.',
-        response.status, json?.error?.code || 'request_error', response.headers.get('Retry-After'));
+        response.status, json?.error?.code || 'request_error', response.headers.get('Retry-After'), json?.error?.fields || null);
     }
     if (response.status === 204) return undefined as T;
     if (!json || !Object.hasOwn(json, 'data')) throw new ApiError('The server returned an unexpected response. Try again.', response.status, 'invalid_response');

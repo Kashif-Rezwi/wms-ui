@@ -1,10 +1,9 @@
 # WMS design
 
-**UI foundation implemented:** login, restored sessions, API client and
-responsive role-aware navigation. Warehouse, shuttle, dashboard and user
-administration pages are explicitly pending; their behavior below remains the
-agreed target. Focused Chromium session checks pass with the real local API.
-Hosting and full application verification remain unverified. The
+**Implemented locally:** login/restored sessions, connected warehouse map and
+pallet details, Load/Unload dialogs, shuttle status and the live/sample dashboard.
+User administration remains pending. Hosting and full application verification
+remain unverified. The
 [API README](https://github.com/Kashif-Rezwi/wms-api#readme) owns endpoint,
 field, validation and error contracts and identifies implemented API routes.
 
@@ -19,8 +18,8 @@ Choose React 19, strict TypeScript, Vite, React Router in declarative mode,
 native fetch and small React contexts. Use Radix Dialog for modal behavior,
 native form controls, CSS and a small SVG chart with a text equivalent.
 Node.js 24.14.1, React 19.3.1, Vite 8.4.0 and React Router 7.18.7 are exercised
-with strict TypeScript and an npm lockfile. Radix Dialog remains deferred until
-dialogs are implemented; no extra state, styling or component platform was added.
+with strict TypeScript and an npm lockfile. Radix Dialog 1.3.1 supplies modal
+focus/containment; no extra state, styling or component platform was added.
 [Vite](https://vite.dev/guide/), [React Router](https://reactrouter.com/start/declarative/installation),
 [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog)
 
@@ -32,9 +31,10 @@ Account eligibility, free capacity, expiry, HTTPS and restart durability
 remain deployment gates; no service has been provisioned.
 
 An API client handles token headers, envelopes and errors. AuthProvider owns
-session restoration/validation and the `sessionStorage` token. The later
-WarehouseProvider will own snapshots, refresh and pending stock intent. Pages will compose map/details,
-dialogs, dashboard and user forms.
+session restoration/validation and the `sessionStorage` token. WarehouseProvider
+owns snapshots, refresh and pending stock intent, remaining
+mounted across routes and retryable session gates within a session generation.
+Pages compose map/details, dialogs, shuttle and dashboard; user forms remain pending.
 There is no Redux, mutation queue, offline stock store or scheduled worker.
 
 ## Models and relationships
@@ -205,8 +205,8 @@ dialog until confirmed or reconciled.
 ## Loading, stale state and five-second freshness
 
 Poll warehouse and identity every **two seconds** while authenticated and
-visible, with one outstanding read per resource. Only identity polling is
-implemented in this slice; warehouse/page refresh remains future work. Refresh immediately on
+visible, with one outstanding read per resource. Warehouse and dashboard
+reads use this same visible two-second polling interval. Refresh immediately on
 entry/focus, confirmed mutations and conflicts. Refresh dashboard live counts
 and shuttle values on their visible pages. Verify another active session's
 change appears within five seconds under normal conditions using actual
