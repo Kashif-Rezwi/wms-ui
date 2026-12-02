@@ -1,0 +1,136 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1d332e; background: #f3f5f2; font-synthesis: none;
+  --ink: #1d332e; --muted: #53655e; --line: #ced8cf;
+  --accent: #245c46; --accent-hover: #194332; --surface: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: #d4e7d9; }
+button { min-height: 44px; padding: .625rem 1rem; border: 1px solid #829c8a; border-radius: .375rem; color: var(--ink); background: var(--surface); cursor: pointer; }
+button:hover { background: #e9f0e8; border-color: var(--accent); }
+button:disabled { opacity: .65; cursor: wait; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid #a85313; outline-offset: 4px; }
+h1, h2 { margin: .5rem 0 1rem; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; scroll-margin-top: 1rem; }
+h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h2 { font-size: 1.875rem; }
+p { line-height: 1.6; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
+.skip-link { position: absolute; top: -8rem; left: 1rem; padding: .75rem 1rem; background: white; z-index: 10; }
+.skip-link:focus { top: 1rem; }
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.header-inner { max-width: 1160px; margin: auto; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; background: var(--accent); color: white; font-size: 1.4rem; border-radius: .375rem; }
+.brand-caption { display: block; margin-top: .25rem; font-size: .625rem; letter-spacing: .12em; color: var(--muted); }
+.identity { display: flex; align-items: center; gap: .75rem; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.identity-name { max-width: 100%; overflow-wrap: anywhere; font-weight: 650; }
+.role-badge, .badge { display: inline-block; border: 1px solid #b8cbbb; background: #edf3e9; padding: .3rem .625rem; border-radius: .25rem; font-size: .8rem; font-weight: 650; }
+.navigation { border-bottom: 1px solid var(--line); background: white; }
+.navigation > div { max-width: 1160px; padding: 0 2rem; margin: auto; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.navigation a { min-height: 48px; display: flex; align-items: center; padding: .75rem .25rem; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; }
+.navigation a:hover { color: var(--ink); background: #f3f5f2; }
+.navigation a[aria-current='page'] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 700; }
+main { max-width: 1160px; margin: 0 auto; padding: 3.5rem 2rem 2rem; min-height: calc(100vh - 220px); }
+.login-layout { display: grid; grid-template-columns: 1fr minmax(300px, 440px); align-items: center; gap: 4rem; padding: 1.5rem 0; }
+.login-intro { max-width: 470px; }
+.login-intro > p:not(.eyebrow) { max-width: 380px; font-size: 1.125rem; color: var(--muted); }
+.eyebrow { font-size: .6875rem; font-weight: 750; letter-spacing: .16em; color: var(--muted); margin: 0 0 .75rem; }
+.panel { border: 1px solid var(--line); border-radius: .5rem; padding: 2rem; background: var(--surface); min-width: 0; }
+.access-note { margin-top: 2.5rem; font-size: .875rem; font-weight: 650; }
+.access-note > span:last-child { display: block; margin: .5rem 0 0 1.125rem; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.status-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .625rem; background: #427d48; border-radius: 50%; }
+.muted, .form-note { color: var(--muted); }
+.form-note { margin: 1.5rem 0 0; font-size: .8125rem; }
+form { display: flex; flex-direction: column; gap: .5rem; }
+label { font-size: .875rem; font-weight: 650; margin-top: .5rem; }
+input { width: 100%; min-height: 46px; padding: .625rem .75rem; color: var(--ink); background: white; border: 1px solid #829c8a; border-radius: .375rem; }
+input:hover { border-color: var(--accent); }
+.primary { background: var(--accent); color: white; border-color: var(--accent); font-weight: 650; }
+.primary:hover { background: var(--accent-hover); color: white; }
+form .primary { margin-top: 1rem; }
+.notice { background: #fff4e7; border: 1px solid #bd8548; padding: .875rem; border-radius: .25rem; color: #654015; font-size: .875rem; }
+.session-panel { max-width: 620px; margin: 2rem auto; }
+.session-panel h1, .feature-panel h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.section-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.feature-copy { margin: 1rem 0 .5rem; font-size: 1.125rem; }
+.pending-rule { height: 1px; background: var(--line); margin-top: 2rem; }
+.session-footer { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; align-items: center; color: var(--muted); font-size: .8125rem; padding: 1rem 0; }
+.text-button { border-color: transparent; text-decoration: underline; color: var(--accent); background: transparent; }
+.site-footer { max-width: 1160px; margin: auto; padding: 1.5rem 2rem; display: flex; gap: .5rem 2rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+@media (max-width: 760px) {
+  .header-inner { padding: 1rem; }
+  main { padding: 2rem 1rem; }
+  .navigation > div { padding: 0 1rem; gap: .5rem 1rem; }
+  .login-layout { grid-template-columns: 1fr; gap: 2rem; padding: 0; }
+  .login-intro { max-width: none; }
+  .login-intro h1 { font-size: 2.25rem; }
+  .access-note { display: none; }
+  .panel { padding: 1.5rem; }
+  .site-footer { padding: 1.5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Warehouse controls share the existing workbench palette and focus treatment. */
+select { font: inherit; min-height: 46px; width: 100%; padding: .625rem; background: white; color: var(--ink); border: 1px solid #829c8a; border-radius: .375rem; }
+.freshness { display: flex; gap: .75rem 1.5rem; align-items: center; flex-wrap: wrap; color: var(--muted); margin: 0 0 1rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.warehouse-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; }
+.warehouse-layout h2 { font-size: 1.375rem; }
+.legend { color: var(--muted); font-size: .8125rem; }
+.warehouse-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.location { min-width: 0; min-height: 76px; padding: .5rem .25rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .25rem; }
+.location strong { font-size: 1rem; }
+.location span { font-size: .6875rem; }
+.location.free { background: #e2f2df; color: #23491c; border-color: #6b9460; }
+.location.occupied { background: #f9e2e0; color: #782c25; border-color: #bc7771; }
+.location.transfer { background: #e2eaf5; color: #24496c; border-color: #7391af; }
+.location:hover { filter: brightness(.94); }
+.location[aria-pressed='true'] { box-shadow: inset 0 0 0 3px currentColor; }
+dl { margin: 0 0 1.5rem; }
+dt { color: var(--muted); font-size: .8125rem; margin: 1rem 0 .25rem; }
+dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.notice p:last-child { margin-bottom: 0; }
+.dialog-overlay { position: fixed; inset: 0; z-index: 30; background: rgb(15 29 23 / .6); }
+.stock-dialog { position: fixed; z-index: 31; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; background: white; border: 1px solid var(--line); border-radius: .5rem; padding: 1.5rem; }
+.stock-dialog h2 { font-size: 1.625rem; }
+.stock-dialog p { font-size: .875rem; }
+.form-field { display: flex; flex-direction: column; gap: .5rem; }
+.dialog-actions { position: sticky; bottom: -1.5rem; background: white; padding: 1rem 0; margin-top: .5rem; }
+.dialog-actions .primary { margin: 0; }
+@media (max-width: 850px) { .warehouse-layout { grid-template-columns: 1fr; } }
+@media (max-width: 420px) {
+  .map-panel { padding: .75rem; }
+  .warehouse-map { gap: .25rem; }
+  .location { min-height: 66px; }
+  .location span { font-size: .625rem; }
+  .section-heading { flex-wrap: wrap; }
+}
+
+.field-error { color: #782c25; font-size: .8125rem; margin: 0; }
+
+.live-counts { display: flex; gap: 1rem 2rem; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; }
+.history-panel { margin-top: 1.5rem; }
+.history-chart { width: 100%; max-width: 760px; height: auto; display: block; }
+.history-chart text { font-size: 13px; fill: var(--ink); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); margin-bottom: .75rem; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+
+.user-list { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 1rem; }
+.user-account { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; min-width: 0; }
+.user-account > div { min-width: 0; }
+.user-account h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
+.user-account p { margin-bottom: 0; color: var(--muted); }
+.user-account .actions { align-items: center; }
+
+.pallet-table { table-layout: fixed; }
+.pallet-table th, .pallet-table td { overflow-wrap: anywhere; vertical-align: top; }
+.pallet-table th:first-child { width: 20%; }
+.pallet-table th:last-child { width: 20%; }
+#shuttle-battery { width: min(16rem, 70%); height: 1.5rem; vertical-align: middle; accent-color: var(--accent); }
+.battery-value { margin-left: .75rem; }
+@media (max-width: 420px) { .pallet-table th, .pallet-table td { padding: .5rem .25rem; font-size: .75rem; } }

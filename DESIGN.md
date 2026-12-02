@@ -1,9 +1,12 @@
 # WMS design
 
-**Design proposal only.** No application code, dependencies, migrations,
-browser tests or hosting have been implemented or verified. The
-[API README](https://github.com/Kashif-Rezwi/wms-api#readme) owns the proposed
-endpoint, field, validation and error contracts.
+**Implemented locally:** login/restored sessions, connected warehouse map and
+pallet details, Load/Unload dialogs, shuttle status and the live/sample dashboard.
+Versioned account administration/reset/revocation is also implemented. Hosting
+and full deployment verification
+remain unverified. The
+[API README](https://github.com/Kashif-Rezwi/wms-api#readme) owns endpoint,
+field, validation and error contracts and identifies implemented API routes.
 
 ## Interpretation and architecture
 
@@ -15,22 +18,24 @@ and admins also manage access. A1 is a transient transfer point; the other
 Choose React 19, strict TypeScript, Vite, React Router in declarative mode,
 native fetch and small React contexts. Use Radix Dialog for modal behavior,
 native form controls, CSS and a small SVG chart with a text equivalent.
-Target Node.js 24 LTS; select compatible dependency patch versions and a
-lockfile when implementation is authorized. Nothing is installed yet.
+Node.js 24.14.1, React 19.3.1, Vite 8.4.0 and React Router 7.18.7 are exercised
+with strict TypeScript and an npm lockfile. Radix Dialog 1.3.1 supplies modal
+focus/containment; no extra state, styling or component platform was added.
 [Vite](https://vite.dev/guide/), [React Router](https://reactrouter.com/start/declarative/installation),
 [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog)
 
 Django REST Framework provides authentication, permissions and serializers,
 using Django account/password helpers. SQLite serves local evaluation;
-managed PostgreSQL stores hosted data. Render hosts the static UI and API
-separately. Hosted files are ephemeral, so SQLite is not hosted storage.
+managed PostgreSQL is the hosted data direction. Render is the direction for
+hosting UI and API separately. Hosted files are ephemeral, so SQLite is not hosted storage.
 Account eligibility, free capacity, expiry, HTTPS and restart durability
 remain deployment gates; no service has been provisioned.
 
 An API client handles token headers, envelopes and errors. AuthProvider owns
 session restoration/validation and the `sessionStorage` token. WarehouseProvider
-owns snapshots, refresh and pending stock intent. Pages compose map/details,
-dialogs, dashboard and user forms.
+owns snapshots, refresh and pending stock intent, remaining
+mounted across routes and retryable session gates within a session generation.
+Pages compose map/details, stock/admin dialogs, shuttle, dashboard and users.
 There is no Redux, mutation queue, offline stock store or scheduled worker.
 
 ## Models and relationships
@@ -85,6 +90,20 @@ expired or been revoked meanwhile. Browser storage adds no backend persistence.
 A `403` refreshes identity and returns an unauthorized page to the warehouse.
 Neither `401` nor `403` means the server is inactive. Requests already in
 flight are not retroactively cancelled.
+
+The implemented session states are **signed out**, **signing in**,
+**validating**, **authenticated** and **retryable**. Reload starts in validating,
+with no cached user/role shown. A successful `/me/` opens the workspace; a
+temporary failure retains the token and offers retry or deliberate sign-out.
+Background identity checks run every two seconds while visible and on focus;
+successful background checks keep the current page mounted. Failed validation
+withholds protected content until recovery. No read changes the stored expiry.
+
+Each login/logout/401 cleanup advances a session generation. Old responses
+cannot alter a newer session even if aborting their request has no effect.
+Logout clears local state immediately; a lost response reports unconfirmed
+server logout only if that same signed-out generation is still current.
+The API client has a 12-second request timeout and never automatically retries.
 
 Admins create auditor/technician accounts, change those roles, reset passwords
 and disable/re-enable access. There is no public signup or admin promotion.
@@ -182,12 +201,15 @@ focus containment, Escape and restoration, then verify them in this app.
 Dialogs fit mobile viewports, scroll internally and retain visible actions;
 initial Unload focus is Cancel. Escape/Cancel dismisses the presentation but
 cannot undo an in-flight server operation. Keep pending intent outside the
-dialog until confirmed or reconciled.
+dialog until confirmed or reconciled. Administration dialogs stay open while
+saving to retain their outcome context; uncertain/conflicting results refresh
+the list and require a deliberate new action.
 
 ## Loading, stale state and five-second freshness
 
 Poll warehouse and identity every **two seconds** while authenticated and
-visible, with one outstanding read per resource. Refresh immediately on
+visible, with one outstanding read per resource. Warehouse and dashboard
+reads use this same visible two-second polling interval. Refresh immediately on
 entry/focus, confirmed mutations and conflicts. Refresh dashboard live counts
 and shuttle values on their visible pages. Verify another active session's
 change appears within five seconds under normal conditions using actual
@@ -204,7 +226,8 @@ Retry. Business errors stay with their page/form. Announce user results and
 status transitions without narrating every background poll. Respect reduced
 motion; check keyboard use and contrast at desktop and mobile widths.
 
-Near the end, integrate the candidate's pre-existing MIT
+The optional integration is currently deferred while release gates remain open.
+The agreed later integration uses the candidate's pre-existing MIT
 [server-active-indicator](https://github.com/Kashif-Rezwi/server-active-indicator)
 as a shared, non-blocking server-active banner targeting public `/health/`.
 It indicates reachability only, separately from stock refresh and `/ready/`.
@@ -218,8 +241,10 @@ Both applications run from their repository roots. Map `API_BASE_URL` first,
 then `VITE_API_BASE_URL`, then `REACT_APP_API_BASE_URL` into one public API URL.
 Never expose all environment values. `HOST`/`PORT` control the UI server;
 fail on a busy requested port. Tests use `UI_BASE_URL`, then `BASE_URL`;
-Vite's application base path is unrelated. Versions/commands need execution
-checks once code exists. The API README owns migration/seed/environment details.
+Vite's application base path is unrelated. Only the resolved public API URL is
+exported; automatic `VITE_*` exposure is disabled. Requested ports are strict.
+The API README owns migration/seed/environment details; the UI README records
+actual install/build/browser checks and remaining gaps.
 
 Fresh setup reads all six `EVAL_*` credentials, initializes 25 locations, one
 shuttle and eight demo pallets. Repeating seed updates only owned accounts
@@ -229,7 +254,7 @@ public test-reset endpoint is provided.
 
 Use Chromium with the real running UI/API and one Playwright worker for a
 shared warehouse. Use unique test records, starting counts and cleanup only
-of test-created records; never revoke supplied demo accounts. Prioritize:
+of test-created records; never reset passwords or disable supplied demo accounts. Prioritize:
 
 - Technician login → Load → details/counts → Unload, persisted API readback,
   and rejected occupied/invalid destinations.
@@ -249,5 +274,32 @@ of test-created records; never revoke supplied demo accounts. Prioritize:
 Check portable integrity on SQLite/PostgreSQL before delivery. The evaluator
 starts both servers: omit Playwright `webServer`. Its noninteractive command
 must emit complete JSON at `PLAYWRIGHT_JSON_OUTPUT_FILE`, with failure-only
-filtering disabled. Record passes/failures/skips honestly. **No application
-tests have been executed yet.**
+filtering disabled. Record passes/failures/skips honestly. **11 focused Chromium
+session/navigation tests passed in Slice 4**, including real API login,
+delayed restored validation, network/503 recovery, real token replacement,
+old-response protection, lost logout response and responsive keyboard checks.
+Fault injection controls timing/failures; it does not replace the real login API.
+The focused feature suite now passes 19 real-API Chromium tests; the README
+records final/interim results, independent setup evidence and remaining gaps.
+Exhaustive failure combinations and PostgreSQL/hosted checks remain open.
+
+## Account freshness and local production preparation
+
+Account reads use a generation guard and cancellation. Starting a mutation
+invalidates prior reads; after its response a new GET is required. Saved and
+refreshed are reported independently. A failed refresh retains stale content
+and prevents another mutation; retry performs only a read. Stale/changed open
+dialogs retain drafts but require successful refresh, explicit review of current
+account/version and a separate confirmation. No old precondition is silently
+upgraded or mutation automatically retried.
+
+The API now has a separate explicit production mode requiring PostgreSQL and
+rejecting SQLite overrides. Gunicorn serves one worker/two threads, keeping the
+existing process-local login throttle's stated limitation. HTTPS proxy trust is
+explicitly enabled only behind the configured trusted edge. `/health/` and
+`/ready/` preserve their actual status on internal HTTP probes; business routes
+redirect to HTTPS. Local evaluator mode retains SQLite/loopback behavior.
+Production configuration and a deliberately database-unavailable serving smoke
+check are verified locally; managed-database migration/seed/contention/restart
+and provider/HTTPS behavior remain release gates. The optional indicator remains
+deferred and independent of freshness.
