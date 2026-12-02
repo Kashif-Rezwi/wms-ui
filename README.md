@@ -192,8 +192,8 @@ The submission requires the public repository URLs above, a final full
 40-character commit SHA for each application, hosted/login URLs, private demo
 credentials in their separate fields, `npm test` and primary README path
 `README.md`. Exact published source revisions must match the delivered candidate.
-No form submission has been made. The 1 December 23:59 IST deadline has passed;
-no extension is assumed.
+The 1 December 23:59 IST deadline passed without submission. Assessment
+submission is closed; work continues independently to complete the project.
 
 ## Execute-gap corrections — 2 December 2026
 
@@ -255,29 +255,50 @@ restart preserved the same token, all stock UUIDs/versions/values and account
 state, including a uniquely owned non-demo pallet/account. Cleanup preserved all
 eight initial pallets; confirmed test-owned accounts were disabled, not deleted.
 
-Two full hosted Chromium runs each recorded **21 passed, 2 failed, 1 skipped**.
-The first encountered a 25-second administration-test timeout and a connection
-reset during account creation. With `npm test -- --timeout=90000`, the second
-encountered a dashboard-read connection reset and a five-second login expectation
-while sign-in was still pending. A focused repeat of administration lifecycle and
-stock failure/recovery then passed **2/2 in 41.9s**; administration took 31.8s.
-No assertions, mutation retries or server throttles were changed. The full hosted
-suite is **not** claimed green. Inspected provider logs showed no matching
-application exception, worker timeout or 429/500/503 record; the transport failures'
-root cause remains unproven. The optional local-only self-reset fixture was
-intentionally skipped on the hosted database; it passed in both local 24/24 runs.
+Retained hosted evidence is distinguished by report, rather than combining
+failures from different runs:
 
-Full second-run and focused JSON reports are retained as
-`render-release-repeat-interim.json` and `render-release-focused.json` in the
-release package. The first hosted report was overwritten when Playwright cleaned
-its output directory; its observed totals/failures are disclosed above. Retained
-reports now live outside that cleanup directory, with authentication diagnostics
-redacted. Local full reports remain included separately. Normal evaluator tests
-should use isolated local data as documented, not shared hosted accounts.
+- `render-release-repeat-interim.json`, **06:56:14 UTC**: **21 passed, 2 failed,
+  1 skipped** in 178.0s. The administration lifecycle failed at its direct
+  dashboard GET with `ECONNRESET` (`admin.spec.ts:44`); the stock-refresh recovery
+  case failed in its sign-in helper's five-second A1 expectation
+  (`warehouse.spec.ts:16,127`). These are the failures in the packaged full report.
+- `render-release-focused.json`, **06:59:38 UTC**: those two scenarios passed
+  **2/2** in 41.9s. The earlier 06:49 full run was reported as 21/2/1, but its
+  JSON was overwritten. Its different reported failures are historical
+  observations, not retained JSON evidence; no missing report was reconstructed.
+- `stage6-targeted.json`, **07:40:25 UTC**: administration, stock recovery and
+  stale mobile account confirmation passed **3/3** in 55.8s.
+- `stage6-full.json`, **07:43:30 UTC**: the unchanged full suite passed **23 tests,
+  0 failed, 1 skipped, 0 flaky** in 185.2s using
+  `npm test -- --timeout=90000`, one worker and no retries. The intentional skip
+  needs the separate local-only disposable self-reset admin; both isolated local
+  24/24 runs supplied that fixture and passed it.
+
+These hosted diagnostic runs used a 90-second test allowance; assertion timeouts
+and the default evaluator command remain unchanged. Administration took 33.1s
+in the targeted run, exceeding the default 25-second test allowance. Do not claim
+that default `npm test` passed on the hosted environment. Historical failures
+remain disclosed despite the later passing run.
+
+Sixteen authenticated Node/Chromium read probes returned 200 in 131–541ms.
+Complete paginated application logs for the two earlier windows contained no
+429/5xx or exception/worker-timeout marker; HTTP latency metrics were denied on
+the Hobby plan. The dashboard reset had no matching application access entry.
+These observations do not prove the transport failures' root cause or future
+reliability. No automatic write replay, assertion weakening or throttle change
+was used. Reports are retained outside Playwright's cleanup directory with
+authentication diagnostics redacted; local full reports remain separate.
+Normal evaluator tests use isolated local data, not shared hosted accounts.
 
 Render warns Free API cold starts can take **50 seconds or more**. A 12-second
 UI request may time out first: wait and retry; for stock, refresh before another
 intent because the previous write may have committed. The Free database's actual
 expiry is **31 December 2026, 18:24:01 UTC**, beyond the requested period through
-15 December. Continuous availability and workspace quota headroom remain
-unverified. No new resource, payment method or paid upgrade was added.
+15 December. Authenticated workspace Billing at **07:41 UTC** displayed
+**0.92/750 free instance hours**, **13 MB/5 GB bandwidth** and **1/500 pipeline minutes** used;
+the pipeline spend limit was $0. These are shared, potentially delayed account
+observations, not guarantees. The owner confirms this hosting is card-free;
+the existing account payment method was not required for this project. No new
+resource, payment method or paid upgrade was added. Future availability is not
+guaranteed; assessment submission is closed after the missed deadline.

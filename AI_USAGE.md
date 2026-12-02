@@ -205,3 +205,25 @@ overwrote the first hosted report during output cleanup; the full second report,
 focused report and archived local reports are retained outside that directory.
 Authentication diagnostics are redacted. The optional indicator remains deferred;
 submission, quota confirmation and qualified availability remain separate gates.
+
+
+## Stage 6 evidence reconciliation
+
+Codex compared the published source, packaged full JSON and documentation, then
+made local factual documentation corrections. The retained 06:56 full report
+contains the administration dashboard GET reset and stock-recovery sign-in
+expectation failure; the different 06:49 failures were earlier observations
+whose JSON was overwritten, not reconstructed evidence. A new targeted run
+passed 3/3; the unchanged full hosted suite with a 90-second allowance passed
+23 tests, failed none and intentionally skipped the isolated self-reset fixture.
+The default test allowance, assertions, server throttle and runtime code were
+unchanged. Sixteen authenticated read probes and paginated provider logs informed
+the investigation; no definitive transport cause was established. Read-only
+Billing inspection confirmed current quota headroom. The owner subsequently
+confirmed card-free hosting and closed assessment submission after the missed
+deadline, while continuing the project independently. Published
+SHAs and proposed documentation corrections are separate in the refreshed review
+package. The verification follow-up made no release or submission change. A
+subsequent owner request authorizes local documentation commits on develop;
+pushing, main promotion and deployment remain separate actions. No assessment
+submission or deadline extension is claimed.
