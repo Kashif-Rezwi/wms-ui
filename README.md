@@ -5,14 +5,18 @@ React + TypeScript warehouse workspace.
 - UI repository: <https://github.com/Kashif-Rezwi/wms-ui>
 - [API repository and setup README](https://github.com/Kashif-Rezwi/wms-api#readme)
 - [Design and trade-offs](DESIGN.md) · [AI assistance disclosure](AI_USAGE.md)
+- Configured Render [UI/login](https://wms-ui-bs8j.onrender.com/login) and
+  [API](https://wms-api-ymqz.onrender.com) — successful deployment and live checks pending.
 
 ## Implemented scope
 
-Slices 4–7 provide login/restored sessions, role-aware navigation, the connected
+Core features provide login/restored sessions, role-aware navigation, the connected
 warehouse map/details, transactional Load/Unload dialogs, persisted shuttle
 status and an admin/auditor dashboard. Live counts are separate from seven
-labelled reproducible history samples. User administration is **Pending**.
-server-active-indicator and hosting remain unimplemented.
+labelled reproducible history samples and live pallet inspection. Admins can
+create users, change roles, reset passwords and disable/re-enable access.
+The optional server-active-indicator remains deferred. Render hosting is
+configured; successful candidate deployment and live verification remain pending.
 
 The API supplies one opaque token per account with eight-hour absolute expiry.
 The UI stores token/expiry in same-tab `sessionStorage`, then calls
@@ -126,10 +130,119 @@ across retryable session gates, validation-field feedback and modal focus
 restoration. An agent-browser accessibility-tree inspection and warehouse
 screenshot supported review; no full accessibility audit is claimed.
 
-Administration/reset races, comprehensive uncertain-response combinations,
-a distinct timeout browser case, PostgreSQL, screen-reader testing, full
-evaluator reproduction and hosted browser behavior remain gaps.
+Administration now has real-API Chromium coverage for a disposable account's
+create/role/disable/re-enable/reset flow, current permissions and token
+revocation, keyboard containment/Escape/focus restoration and mobile layouts.
+The test leaves only its own disabled account record and never changes seed
+passwords. Backend reset/login and same-version edit races are recorded in the
+API README. An initial 18-test full run passed; the final expanded suite passed **19/19**, zero failed/skipped, in **28.7
+seconds**, against that same changed isolated database. The full JSON report
+was retained locally at `test-results/slices813.json` (ignored), respecting
+`PLAYWRIGHT_JSON_OUTPUT_FILE`. A supplemental isolated-browser check also passed confirmed and lost-response
+self-reset: both clear sessionStorage, reject the old password and accept the
+new one. It used an extra non-demo admin fixture in the owned test database,
+leaving organizer seed passwords unchanged.
+The account test also opens a second browser
+session to verify current-role navigation and revocation. A stale-edit and real
+committed-create/lost-response case confirms deliberate review and no replay.
+
+Interim expanded runs recorded 17 passed/2 failed (a password fixture too similar
+to its username; an ambiguous battery locator), then 18 passed/1 failed (a locator
+inspected modal-hidden background content). Independent random passwords,
+explicit meter/value checks and inspecting the refreshed list after closing the
+modal fixed those test errors; assertions were retained. The last failing full
+JSON is retained as ignored `test-results/slices813-interim.json`.
+
+Fresh standalone setup passed with new Python/Node dependency environments,
+migration/seed, repeat setup preserving live/non-demo state and tokens, ordinary
+API restart persistence, and independent UI start/direct `/users` routing.
+All API URL aliases, HOST/PORT and full JSON configuration were checked. The
+latest UI table/meter changes also passed a fresh standalone npm install/build.
+These were working-tree rehearsals, not verification of a published release SHA.
+
+Comprehensive uncertain-response combinations, a distinct timeout browser
+case, hosted PostgreSQL, screen-reader testing and hosted behavior remain gaps.
 The expiry browser check is supplemental to the repeatable 11-test suite;
-backend controlled-expiry checks are recorded in the API README. Demo usernames
-and hosted URLs/password delivery will be documented when hosting is authorized;
-no hosted credentials or URLs are claimed here.
+backend controlled-expiry checks are recorded in the API README. Demo account
+access and successful hosted checks will be recorded after deployment; no hosted
+credentials are included here.
+
+## Release preparation and open gates
+
+This is a locally verified working-tree candidate, not a deployed release.
+The optional server-active-indicator is deferred and is not installed; the
+existing retry/stale states communicate failures without keepalive or durability
+promises. Free-service cold starts and database expiry must be documented against
+the actual deployed provider configuration.
+
+The existing Render static site is configured to deploy `main`; its earlier
+`31f3053` deployment failed during `npm ci`. The current candidate builds locally,
+but that is not proof of a successful hosted deploy. The existing UI settings
+now use Node 24.14.1, `API_BASE_URL=https://wms-api-ymqz.onrender.com` and the
+verified `/*` → `/index.html` rewrite. API production/proxy/CORS/host settings,
+`/ready/` and build/start scripts are configured. The existing Free PostgreSQL
+18 database expires on 31 December 2026. Actual Render PostgreSQL connectivity,
+HTTPS/role access, SPA behavior and persistence across API restart remain to be
+verified after deploying the current candidate.
+The planned hosted usernames are `demo_admin`,
+`demo_auditor`, `demo_technician`, with distinct private disposable passwords.
+Local credentials always come from the six evaluator variables.
+
+The submission requires the public repository URLs above, a final full
+40-character commit SHA for each application, hosted/login URLs, private demo
+credentials in their separate fields, `npm test` and primary README path
+`README.md`. Uncommitted work is not included in an existing HEAD SHA. Commit,
+push, provisioning, deployment and the single form submission need separate
+authorization; none is implied by passing local checks.
+
+## Execute-gap corrections — 2 December 2026
+
+Account changes and list refresh are separate outcomes. A post-edit read starts
+after the mutation, invalidates older reads and reports a saved change even if
+the list refresh fails. Refresh-only retry never resubmits the change. An open
+stale/changed dialog blocks submission until a successful refresh, explicit
+**Use refreshed account data** review and a separate confirmation with that
+version. Draft fields remain available; conflict/uncertainty never replays a write.
+
+Pallet test cleanup verifies the test's original location, UUID, version,
+pallet number and barcode. It sends the original preconditions and leaves
+changed/replacement stock untouched, including a replacement between its read
+and write. Three account recovery regressions and a cleanup race regression
+exercise these behaviors against the real API, including mobile keyboard use.
+
+The portable self-reset test uses a separate disposable admin fixture described
+in the [API setup README](https://github.com/Kashif-Rezwi/wms-api#current-local-acceptance-checks--2-december-2026).
+Supply its `SELF_RESET_ADMIN_USERNAME`/`SELF_RESET_ADMIN_PASSWORD` in addition to
+the usual evaluator variables. It never changes supplied demo passwords and
+restores the test account's original password after either response outcome.
+Without that optional fixture the test explicitly skips; full recorded acceptance
+runs supplied it. API concurrency assertions now live in the backend repository,
+not just temporary rehearsal scripts. The current backend suite passes 82 tests.
+
+The optional server-active-indicator remains deferred. Production configuration
+is now prepared in the API repository: pinned Gunicorn, fail-closed PostgreSQL
+mode, trusted-proxy HTTPS and bounded connection timeouts, with a local serving
+smoke check. In an owned temporary PostgreSQL 15.14 cluster with TLS, all 82 API
+tests and the four concurrency cases also passed without touching hosted data.
+The configured Render PostgreSQL 18 target still needs actual connectivity,
+migration/seed and restart-persistence verification. Hosted HTTPS/CORS/SPA behavior
+and final published revisions remain gates; no deployment or delivery completion
+is claimed.
+
+**Final current-candidate results:** fresh standalone dependency/setup/build and
+all **82 backend tests passed**. Full real UI/API Chromium runs passed **24/24**,
+zero failures/skips/flaky results, in **36.7s** and **34.7s** on the same changed
+isolated SQLite database. Reports are ignored
+`test-results/execute-closure-fresh.json` and `execute-closure-repeat.json`.
+The five added tests cover three account-recovery cases, portable self-reset and
+replacement-safe stock cleanup. Mobile, keyboard and earlier session/warehouse/
+dashboard assertions remain in the full suite.
+
+An immediate-repeat rehearsal earlier had 21 passes/three sign-in failures,
+consistent with aggregate login volume crossing the unchanged 60/minute window.
+Its full JSON remains `execute-closure-repeat-interim.json`. The final rehearsal
+waited 65 seconds between full runs and observed zero login 429s, without raising
+the throttle, resetting data or removing assertions. Allow the rate window when
+repeating the entire suite rapidly against one API process. Fresh standalone
+rehearsals and local production smoke checks do not establish hosted durability,
+provider eligibility or an exact published release's behavior.

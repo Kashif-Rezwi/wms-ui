@@ -20,7 +20,7 @@ export function ShuttlePage() {
   }, [request, retry]);
   return <section className="panel" aria-labelledby="shuttle-title"><p className="eyebrow">EQUIPMENT</p><h1 id="shuttle-title">Shuttle</h1>
     {failed && <p className="notice" role="status">Unable to refresh shuttle status. Previously shown information may be stale.</p>}
-    {data ? <dl><dt>Identifier</dt><dd translate="no">{data.identifier}</dd><dt>Status</dt><dd>{data.status}</dd><dt>Battery</dt><dd>{data.battery_percent}%</dd></dl> : <p role="status">{failed ? 'Shuttle information is unavailable.' : 'Loading shuttle…'}</p>}
+    {data ? <dl><dt>Identifier</dt><dd translate="no">{data.identifier}</dd><dt>Status</dt><dd>{data.status}</dd><dt><label htmlFor="shuttle-battery">Battery</label></dt><dd><meter id="shuttle-battery" min={0} max={100} value={data.battery_percent}>{data.battery_percent}%</meter><span className="battery-value">{data.battery_percent}%</span></dd></dl> : <p role="status">{failed ? 'Shuttle information is unavailable.' : 'Loading shuttle…'}</p>}
     <p className="muted">Status and battery are stored information. Transfers are immediate; movement and battery consumption are not simulated.</p>
     <button onClick={() => setRetry(value => value + 1)}>Refresh shuttle</button>
   </section>;

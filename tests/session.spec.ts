@@ -147,7 +147,7 @@ for (const role of ['ADMIN', 'AUDITOR', 'TECHNICIAN']) {
     await expect(page.getByRole('link', { name: 'Users', exact: true })).toHaveCount(role === 'ADMIN' ? 1 : 0);
     await page.goto('/users');
     await expect(page.getByRole('heading', { name: role === 'ADMIN' ? 'Users' : 'Warehouse', exact: true })).toBeVisible();
-    if (role === 'ADMIN') await expect(page.getByText('Pending', { exact: true })).toBeVisible();
+    if (role === 'ADMIN') await expect(page.getByRole('button', { name: 'Create user', exact: true })).toBeVisible();
     else await expect(page.getByRole('button', { name: /A1.*Transfer/i })).toBeVisible();
     expect(errors).toEqual([]);
   });

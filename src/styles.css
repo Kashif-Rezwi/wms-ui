@@ -119,3 +119,18 @@ dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; font-variant-numeric:
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--muted); margin-bottom: .75rem; }
 th, td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+
+.user-list { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: 1rem; }
+.user-account { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; min-width: 0; }
+.user-account > div { min-width: 0; }
+.user-account h2 { font-size: 1.125rem; overflow-wrap: anywhere; }
+.user-account p { margin-bottom: 0; color: var(--muted); }
+.user-account .actions { align-items: center; }
+
+.pallet-table { table-layout: fixed; }
+.pallet-table th, .pallet-table td { overflow-wrap: anywhere; vertical-align: top; }
+.pallet-table th:first-child { width: 20%; }
+.pallet-table th:last-child { width: 20%; }
+#shuttle-battery { width: min(16rem, 70%); height: 1.5rem; vertical-align: middle; accent-color: var(--accent); }
+.battery-value { margin-left: .75rem; }
+@media (max-width: 420px) { .pallet-table th, .pallet-table td { padding: .5rem .25rem; font-size: .75rem; } }

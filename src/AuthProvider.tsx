@@ -10,6 +10,7 @@ interface Auth {
   sessionGeneration: number;
   login: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
+  forgetSession: (message?: string) => void;
   validate: () => Promise<void>;
   request: <T>(path: string, options?: { method?: string; body?: unknown; signal?: AbortSignal }) => Promise<T>;
 }
@@ -120,7 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, [session.status, validate]);
 
-  return <Context.Provider value={{ session, hasToken: !!stored.current, sessionGeneration: generation.current, login, logout, validate, request }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ session, hasToken: !!stored.current, sessionGeneration: generation.current, login, logout, forgetSession: clear, validate, request }}>{children}</Context.Provider>;
 }
 
 export function useAuth() {

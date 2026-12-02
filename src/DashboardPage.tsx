@@ -31,6 +31,12 @@ export function DashboardPage() {
       {current ? <p className="live-counts"><strong>{current.occupied} occupied</strong><strong>{current.free} free</strong><span>24 storage locations · A1 excluded</span></p> : <p role="status">Loading live counts…</p>}
       <Link to="/warehouse">Inspect pallet placement and details</Link>
     </section>
+    <section className="panel history-panel" aria-labelledby="pallet-list-title"><h2 id="pallet-list-title">Live pallet inspection</h2>
+      {stale && <p className="muted">These are the last received pallet details; refresh warehouse data before relying on them.</p>}
+      {!snapshot ? <p role="status">Loading current pallets…</p> : snapshot.counts.occupied === 0 ? <p>No pallets are currently stored. All 24 storage locations are free.</p> :
+        <div className="table-scroll"><table className="pallet-table"><caption>Current warehouse pallets</caption><thead><tr><th scope="col">Location</th><th scope="col">Pallet number</th><th scope="col">Item</th><th scope="col">Quantity</th></tr></thead>
+          <tbody>{snapshot.locations.filter(position => position.pallet).map(position => <tr key={position.code}><th scope="row" translate="no">{position.code}</th><td translate="no">{position.pallet!.pallet_number}</td><td>{position.pallet!.item_name}</td><td>{new Intl.NumberFormat().format(position.pallet!.quantity)}</td></tr>)}</tbody></table></div>}
+    </section>
     <section className="panel history-panel" aria-labelledby="history-title"><h2 id="history-title">Sample history — seven completed UTC days</h2>
       <p>Reproducible samples illustrate capacity; they are not observed warehouse activity. Each date has a fixed sample value. Live stock changes do not change these samples, and the last sample may differ from live counts.</p>
       {data ? <>

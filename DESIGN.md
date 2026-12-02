@@ -2,7 +2,8 @@
 
 **Implemented locally:** login/restored sessions, connected warehouse map and
 pallet details, Load/Unload dialogs, shuttle status and the live/sample dashboard.
-User administration remains pending. Hosting and full application verification
+Versioned account administration/reset/revocation is also implemented. Hosting
+and full deployment verification
 remain unverified. The
 [API README](https://github.com/Kashif-Rezwi/wms-api#readme) owns endpoint,
 field, validation and error contracts and identifies implemented API routes.
@@ -34,7 +35,7 @@ An API client handles token headers, envelopes and errors. AuthProvider owns
 session restoration/validation and the `sessionStorage` token. WarehouseProvider
 owns snapshots, refresh and pending stock intent, remaining
 mounted across routes and retryable session gates within a session generation.
-Pages compose map/details, dialogs, shuttle and dashboard; user forms remain pending.
+Pages compose map/details, stock/admin dialogs, shuttle, dashboard and users.
 There is no Redux, mutation queue, offline stock store or scheduled worker.
 
 ## Models and relationships
@@ -200,7 +201,9 @@ focus containment, Escape and restoration, then verify them in this app.
 Dialogs fit mobile viewports, scroll internally and retain visible actions;
 initial Unload focus is Cancel. Escape/Cancel dismisses the presentation but
 cannot undo an in-flight server operation. Keep pending intent outside the
-dialog until confirmed or reconciled.
+dialog until confirmed or reconciled. Administration dialogs stay open while
+saving to retain their outcome context; uncertain/conflicting results refresh
+the list and require a deliberate new action.
 
 ## Loading, stale state and five-second freshness
 
@@ -223,7 +226,8 @@ Retry. Business errors stay with their page/form. Announce user results and
 status transitions without narrating every background poll. Respect reduced
 motion; check keyboard use and contrast at desktop and mobile widths.
 
-Near the end, integrate the candidate's pre-existing MIT
+The optional integration is currently deferred while release gates remain open.
+The agreed later integration uses the candidate's pre-existing MIT
 [server-active-indicator](https://github.com/Kashif-Rezwi/server-active-indicator)
 as a shared, non-blocking server-active banner targeting public `/health/`.
 It indicates reachability only, separately from stock refresh and `/ready/`.
@@ -250,7 +254,7 @@ public test-reset endpoint is provided.
 
 Use Chromium with the real running UI/API and one Playwright worker for a
 shared warehouse. Use unique test records, starting counts and cleanup only
-of test-created records; never revoke supplied demo accounts. Prioritize:
+of test-created records; never reset passwords or disable supplied demo accounts. Prioritize:
 
 - Technician login → Load → details/counts → Unload, persisted API readback,
   and rejected occupied/invalid destinations.
@@ -275,4 +279,27 @@ session/navigation tests passed in Slice 4**, including real API login,
 delayed restored validation, network/503 recovery, real token replacement,
 old-response protection, lost logout response and responsive keyboard checks.
 Fault injection controls timing/failures; it does not replace the real login API.
-The feature tests above remain planned, not claimed passing behavior.
+The focused feature suite now passes 19 real-API Chromium tests; the README
+records final/interim results, independent setup evidence and remaining gaps.
+Exhaustive failure combinations and PostgreSQL/hosted checks remain open.
+
+## Account freshness and local production preparation
+
+Account reads use a generation guard and cancellation. Starting a mutation
+invalidates prior reads; after its response a new GET is required. Saved and
+refreshed are reported independently. A failed refresh retains stale content
+and prevents another mutation; retry performs only a read. Stale/changed open
+dialogs retain drafts but require successful refresh, explicit review of current
+account/version and a separate confirmation. No old precondition is silently
+upgraded or mutation automatically retried.
+
+The API now has a separate explicit production mode requiring PostgreSQL and
+rejecting SQLite overrides. Gunicorn serves one worker/two threads, keeping the
+existing process-local login throttle's stated limitation. HTTPS proxy trust is
+explicitly enabled only behind the configured trusted edge. `/health/` and
+`/ready/` preserve their actual status on internal HTTP probes; business routes
+redirect to HTTPS. Local evaluator mode retains SQLite/loopback behavior.
+Production configuration and a deliberately database-unavailable serving smoke
+check are verified locally; managed-database migration/seed/contention/restart
+and provider/HTTPS behavior remain release gates. The optional indicator remains
+deferred and independent of freshness.

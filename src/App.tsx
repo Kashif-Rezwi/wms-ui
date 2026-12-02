@@ -5,6 +5,7 @@ import { DashboardPage } from './DashboardPage';
 import type { Role } from './types';
 import { WarehousePage } from './WarehousePage';
 import { ShuttlePage } from './ShuttlePage';
+import { UsersPage } from './UsersPage';
 
 const roleLabel = { admin: 'Admin', auditor: 'Auditor', technician: 'Technician' };
 const routes = [
@@ -78,16 +79,6 @@ function Protected({ roles }: { roles?: Role[] }) {
   return <Outlet />;
 }
 
-function PendingPage({ name }: { name: string }) {
-  return <section className="panel feature-panel" aria-labelledby="feature-title">
-    <div className="section-heading"><div><p className="eyebrow">WORKSPACE</p><h1 id="feature-title">{name}</h1></div><span className="badge">Pending</span></div>
-    <p className="feature-copy">The {name.toLowerCase()} feature is not implemented yet.</p>
-    <p className="muted">Account access and session checks are available. This feature is pending.</p>
-    <div className="pending-rule" aria-hidden="true" />
-    <p className="form-note">Warehouse information and actions will appear here when this feature is ready.</p>
-  </section>;
-}
-
 export function App() {
   const { session, logout, validate } = useAuth();
   const location = useLocation();
@@ -111,7 +102,7 @@ export function App() {
           <Route path="/warehouse" element={<WarehousePage />} />
           <Route path="/shuttle" element={<ShuttlePage />} />
           <Route element={<Protected roles={['admin', 'auditor']} />}><Route path="/dashboard" element={<DashboardPage />} /></Route>
-          <Route element={<Protected roles={['admin']} />}><Route path="/users" element={<PendingPage name="Users" />} /></Route>
+          <Route element={<Protected roles={['admin']} />}><Route path="/users" element={<UsersPage />} /></Route>
         </Route>
         <Route path="*" element={<Navigate to={user ? '/warehouse' : '/login'} replace />} />
       </Routes>}

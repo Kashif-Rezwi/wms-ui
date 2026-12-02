@@ -28,7 +28,7 @@ export function WarehousePage() {
         <p className="legend">Green: Free · Red: Occupied · A1: Transfer point</p>
         <div className="warehouse-map" aria-label="Warehouse locations">
           {snapshot.locations.map(row => <button key={row.code} className={`location ${row.code === 'A1' ? 'transfer' : row.pallet ? 'occupied' : 'free'}`}
-            aria-pressed={selected === row.code} aria-label={`${row.code} ${row.code === 'A1' ? 'Transfer point' : row.pallet ? 'Occupied' : 'Free'}`} onClick={() => setSelected(row.code)}>
+            disabled={row.code === 'A1'} aria-pressed={selected === row.code} aria-label={`${row.code} ${row.code === 'A1' ? 'Transfer point' : row.pallet ? 'Occupied' : 'Free'}`} onClick={() => setSelected(row.code)}>
             <strong translate="no">{row.code}</strong><span>{row.code === 'A1' ? 'Transfer' : row.pallet ? 'Occupied' : 'Free'}</span></button>)}
         </div>
       </section>
