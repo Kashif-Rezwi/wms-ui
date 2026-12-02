@@ -1,10 +1,11 @@
 # WMS design
 
-**Implemented locally:** login/restored sessions, connected warehouse map and
+**Implemented:** login/restored sessions, connected warehouse map and
 pallet details, Load/Unload dialogs, shuttle status and the live/sample dashboard.
-Versioned account administration/reset/revocation is also implemented. Hosting
-and full deployment verification
-remain unverified. The
+Versioned account administration/reset/revocation is also implemented. The
+existing Render deployment is live;
+[README hosted evidence](README.md#hosted-verification--2-december-2026) records
+actual checks and remaining delivery limits. The
 [API README](https://github.com/Kashif-Rezwi/wms-api#readme) owns endpoint,
 field, validation and error contracts and identifies implemented API routes.
 
@@ -26,10 +27,10 @@ focus/containment; no extra state, styling or component platform was added.
 
 Django REST Framework provides authentication, permissions and serializers,
 using Django account/password helpers. SQLite serves local evaluation;
-managed PostgreSQL is the hosted data direction. Render is the direction for
-hosting UI and API separately. Hosted files are ephemeral, so SQLite is not hosted storage.
-Account eligibility, free capacity, expiry, HTTPS and restart durability
-remain deployment gates; no service has been provisioned.
+Render hosts the UI and API separately with managed PostgreSQL 18. Hosted
+files are ephemeral, so SQLite is not hosted storage. Migrations/seed, HTTPS
+and ordinary restart persistence are verified on the existing resources;
+provider limits and remaining delivery gates are recorded in README.md.
 
 An API client handles token headers, envelopes and errors. AuthProvider owns
 session restoration/validation and the `sessionStorage` token. WarehouseProvider
@@ -279,9 +280,9 @@ session/navigation tests passed in Slice 4**, including real API login,
 delayed restored validation, network/503 recovery, real token replacement,
 old-response protection, lost logout response and responsive keyboard checks.
 Fault injection controls timing/failures; it does not replace the real login API.
-The focused feature suite now passes 19 real-API Chromium tests; the README
-records final/interim results, independent setup evidence and remaining gaps.
-Exhaustive failure combinations and PostgreSQL/hosted checks remain open.
+The local feature suite passed 24 real-API Chromium tests twice; the README
+records independent setup, isolated PostgreSQL and separate hosted results.
+Exhaustive failure combinations remain untested.
 
 ## Account freshness and local production preparation
 
@@ -300,6 +301,7 @@ explicitly enabled only behind the configured trusted edge. `/health/` and
 `/ready/` preserve their actual status on internal HTTP probes; business routes
 redirect to HTTPS. Local evaluator mode retains SQLite/loopback behavior.
 Production configuration and a deliberately database-unavailable serving smoke
-check are verified locally; managed-database migration/seed/contention/restart
-and provider/HTTPS behavior remain release gates. The optional indicator remains
-deferred and independent of freshness.
+check are verified locally. Hosted migration/seed, HTTPS and restart persistence
+also pass; isolated PostgreSQL contention tests are separate evidence, not
+destructive hosted tests. README.md records remaining delivery limits. The
+optional indicator remains deferred and independent of freshness.
