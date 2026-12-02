@@ -135,9 +135,10 @@ is selected for later reachability-only integration; it is not installed or
 integrated here. When used, disclose the library as prior work and identify the
 new WMS integration separately.
 
-Core application behavior is implemented and locally verified. Hosted PostgreSQL
-runtime checks, exact published-release evaluation, a separate timeout browser
-case, screen-reader use and hosted deployment remain unverified.
+Core application behavior is implemented, locally checked and deployed. Current
+hosted verification and its transport/timing failures are disclosed below and in
+README.md. A separate synthetic timeout browser case and screen-reader use remain
+unverified; future provider availability and quota headroom are not established.
 Backend controlled expiry is tested separately. Browser sessions were exercised
 with installed Chrome for Testing 151, not a fresh evaluator-installed browser.
 Codex prepared the code, tests and documentation; the user remains responsible
@@ -180,14 +181,27 @@ hashes, then repeated the production build with an explicit HTTPS API URL. The
 82-backend/24-Chromium local evidence remains applicable to the unchanged runtime
 candidate. Review identified an existing Render static site targeting `main`,
 configured UI/API URLs, and an earlier `31f3053` UI deployment that failed during
-`npm ci`. Those settings are recorded as configured, not successfully deployed or
-live-verified. No new UI dependency or runtime change was needed by this review.
+`npm ci`. No new UI dependency or runtime change was needed by this review.
 A later isolated check used an owned temporary PostgreSQL 15.14 cluster with
 TLS: all 82 API tests and the four concurrency cases passed, without touching a
 hosted database. Codex corrected the existing Render UI API URL from its placeholder
 to the configured API, selected Node 24.14.1 and verified the saved SPA rewrite.
 API production/proxy/CORS/host, readiness and script settings are configured; the
-existing Free PostgreSQL 18 target reports expiry on 31 December 2026. These are
-configuration and local-runtime findings, not a published/deployed candidate or
-proof of hosted connectivity/restart persistence. Those checks remain open;
-the optional indicator remains deferred.
+existing Free PostgreSQL 18 target reports expiry on 31 December 2026.
+
+After explicit authorization, Codex committed/pushed the reviewed application
+branches, merged them into deployment `main` and deployed exact revisions through
+the existing setup. Production checks/migrations/seed, real demo-role access,
+HTTPS/CORS/SPA and an ordinary API restart were checked. The same opaque token,
+all stock and account state survived the restart; uniquely owned probe records
+were cleaned using observed UUID/version safeguards. Demo passwords and original
+stock were preserved; no new provider resource or paid upgrade was created.
+
+Two full hosted Chromium runs each had 21 passes, two failures and one intentional
+local-only self-reset skip. Failures involved remote timing/connection resets;
+the focused two-case repeat passed. README.md records commands, results and the
+unproven transport cause without claiming a fully passing hosted suite. Playwright
+overwrote the first hosted report during output cleanup; the full second report,
+focused report and archived local reports are retained outside that directory.
+Authentication diagnostics are redacted. The optional indicator remains deferred;
+submission, quota confirmation and qualified availability remain separate gates.

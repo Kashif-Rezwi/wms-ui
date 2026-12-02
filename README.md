@@ -5,8 +5,9 @@ React + TypeScript warehouse workspace.
 - UI repository: <https://github.com/Kashif-Rezwi/wms-ui>
 - [API repository and setup README](https://github.com/Kashif-Rezwi/wms-api#readme)
 - [Design and trade-offs](DESIGN.md) · [AI assistance disclosure](AI_USAGE.md)
-- Configured Render [UI/login](https://wms-ui-bs8j.onrender.com/login) and
-  [API](https://wms-api-ymqz.onrender.com) — successful deployment and live checks pending.
+- Live Render [UI](https://wms-ui-bs8j.onrender.com),
+  [login](https://wms-ui-bs8j.onrender.com/login) and
+  [API](https://wms-api-ymqz.onrender.com).
 
 ## Implemented scope
 
@@ -15,8 +16,8 @@ warehouse map/details, transactional Load/Unload dialogs, persisted shuttle
 status and an admin/auditor dashboard. Live counts are separate from seven
 labelled reproducible history samples and live pallet inspection. Admins can
 create users, change roles, reset passwords and disable/re-enable access.
-The optional server-active-indicator remains deferred. Render hosting is
-configured; successful candidate deployment and live verification remain pending.
+The optional server-active-indicator remains deferred. The reviewed application
+is deployed; actual checks and remaining limits are recorded below.
 
 The API supplies one opaque token per account with eight-hour absolute expiry.
 The UI stores token/expiry in same-tab `sessionStorage`, then calls
@@ -61,15 +62,15 @@ npm run build
 ```
 
 The API URL must be configured for build/start. This application runs from its
-own repository root. Deployment and direct-route SPA hosting remain unverified.
+own repository root. Hosted direct-route SPA checks are recorded below.
 
 ## Focused browser verification
 
 Start the real API and UI independently first. Tests never start a competing
 Playwright `webServer`. Use a dedicated local evaluation database, migrated and
 seeded with all six `EVAL_ADMIN_*`, `EVAL_AUDITOR_*`, `EVAL_TECHNICIAN_*` username/
-password values. Supply the same six variables to the test shell; never use
-hosted passwords or a shared live database. Tests log in/out normally, replacing
+password values. Supply the same six variables to the test shell; keep hosted
+passwords and shared live data out of ordinary local evaluation. Tests log in/out normally, replacing
 tokens for their supplied accounts. Warehouse tests use unique records,
 starting counts and cleanup of test-owned pallets; they never reset the database.
 
@@ -78,6 +79,10 @@ npx playwright install chromium
 UI_BASE_URL=http://127.0.0.1:5173 API_BASE_URL=http://127.0.0.1:8000 \
 PLAYWRIGHT_JSON_OUTPUT_FILE=test-results/results.json npm test
 ```
+
+Before repeating a run, preserve its JSON outside Playwright's `test-results`
+output directory, which the next run cleans. An absolute
+`PLAYWRIGHT_JSON_OUTPUT_FILE` outside that directory also preserves reports.
 
 Tests use `UI_BASE_URL`, falling back to `BASE_URL`; this is separate from
 Vite's application base path. Chromium runs with one worker and a full JSON
@@ -161,39 +166,34 @@ latest UI table/meter changes also passed a fresh standalone npm install/build.
 These were working-tree rehearsals, not verification of a published release SHA.
 
 Comprehensive uncertain-response combinations, a distinct timeout browser
-case, hosted PostgreSQL, screen-reader testing and hosted behavior remain gaps.
+case and screen-reader testing remained gaps at that local checkpoint.
 The expiry browser check is supplemental to the repeatable 11-test suite;
 backend controlled-expiry checks are recorded in the API README. Demo account
-access and successful hosted checks will be recorded after deployment; no hosted
-credentials are included here.
+access and later hosted checks are recorded below; no hosted credentials are
+included here.
 
 ## Release preparation and open gates
 
-This is a locally verified working-tree candidate, not a deployed release.
-The optional server-active-indicator is deferred and is not installed; the
-existing retry/stale states communicate failures without keepalive or durability
-promises. Free-service cold starts and database expiry must be documented against
-the actual deployed provider configuration.
+The optional server-active-indicator is deferred and is not installed. Existing
+retry/stale states communicate failures without keepalive or durability promises.
 
 The existing Render static site is configured to deploy `main`; its earlier
-`31f3053` deployment failed during `npm ci`. The current candidate builds locally,
-but that is not proof of a successful hosted deploy. The existing UI settings
+`31f3053` deployment failed during `npm ci`; the reviewed implementation then
+deployed successfully. The existing UI settings
 now use Node 24.14.1, `API_BASE_URL=https://wms-api-ymqz.onrender.com` and the
 verified `/*` → `/index.html` rewrite. API production/proxy/CORS/host settings,
 `/ready/` and build/start scripts are configured. The existing Free PostgreSQL
-18 database expires on 31 December 2026. Actual Render PostgreSQL connectivity,
-HTTPS/role access, SPA behavior and persistence across API restart remain to be
-verified after deploying the current candidate.
-The planned hosted usernames are `demo_admin`,
+18 database expires on 31 December 2026. Hosted checks are recorded below.
+The verified hosted usernames are `demo_admin`,
 `demo_auditor`, `demo_technician`, with distinct private disposable passwords.
 Local credentials always come from the six evaluator variables.
 
 The submission requires the public repository URLs above, a final full
 40-character commit SHA for each application, hosted/login URLs, private demo
 credentials in their separate fields, `npm test` and primary README path
-`README.md`. Uncommitted work is not included in an existing HEAD SHA. Commit,
-push, provisioning, deployment and the single form submission need separate
-authorization; none is implied by passing local checks.
+`README.md`. Exact published source revisions must match the delivered candidate.
+No form submission has been made. The 1 December 23:59 IST deadline has passed;
+no extension is assumed.
 
 ## Execute-gap corrections — 2 December 2026
 
@@ -224,10 +224,8 @@ is now prepared in the API repository: pinned Gunicorn, fail-closed PostgreSQL
 mode, trusted-proxy HTTPS and bounded connection timeouts, with a local serving
 smoke check. In an owned temporary PostgreSQL 15.14 cluster with TLS, all 82 API
 tests and the four concurrency cases also passed without touching hosted data.
-The configured Render PostgreSQL 18 target still needs actual connectivity,
-migration/seed and restart-persistence verification. Hosted HTTPS/CORS/SPA behavior
-and final published revisions remain gates; no deployment or delivery completion
-is claimed.
+The separate hosted PostgreSQL 18 checks are recorded below; future provider
+availability, quota headroom and final delivery remain open.
 
 **Final current-candidate results:** fresh standalone dependency/setup/build and
 all **82 backend tests passed**. Full real UI/API Chromium runs passed **24/24**,
@@ -246,3 +244,40 @@ the throttle, resetting data or removing assertions. Allow the rate window when
 repeating the entire suite rapidly against one API process. Fresh standalone
 rehearsals and local production smoke checks do not establish hosted durability,
 provider eligibility or an exact published release's behavior.
+
+## Hosted verification — 2 December 2026
+
+The reviewed source deployed to the existing Free Render UI/API and PostgreSQL
+18 database. Health/readiness return 200 JSON, all demo role logins and endpoint
+permissions pass, HTTPS/HSTS and exact-origin CORS pass, and direct `/login`,
+`/users` and `/dashboard` routes load through the SPA rewrite. The API's ordinary
+restart preserved the same token, all stock UUIDs/versions/values and account
+state, including a uniquely owned non-demo pallet/account. Cleanup preserved all
+eight initial pallets; confirmed test-owned accounts were disabled, not deleted.
+
+Two full hosted Chromium runs each recorded **21 passed, 2 failed, 1 skipped**.
+The first encountered a 25-second administration-test timeout and a connection
+reset during account creation. With `npm test -- --timeout=90000`, the second
+encountered a dashboard-read connection reset and a five-second login expectation
+while sign-in was still pending. A focused repeat of administration lifecycle and
+stock failure/recovery then passed **2/2 in 41.9s**; administration took 31.8s.
+No assertions, mutation retries or server throttles were changed. The full hosted
+suite is **not** claimed green. Inspected provider logs showed no matching
+application exception, worker timeout or 429/500/503 record; the transport failures'
+root cause remains unproven. The optional local-only self-reset fixture was
+intentionally skipped on the hosted database; it passed in both local 24/24 runs.
+
+Full second-run and focused JSON reports are retained as
+`render-release-repeat-interim.json` and `render-release-focused.json` in the
+release package. The first hosted report was overwritten when Playwright cleaned
+its output directory; its observed totals/failures are disclosed above. Retained
+reports now live outside that cleanup directory, with authentication diagnostics
+redacted. Local full reports remain included separately. Normal evaluator tests
+should use isolated local data as documented, not shared hosted accounts.
+
+Render warns Free API cold starts can take **50 seconds or more**. A 12-second
+UI request may time out first: wait and retry; for stock, refresh before another
+intent because the previous write may have committed. The Free database's actual
+expiry is **31 December 2026, 18:24:01 UTC**, beyond the requested period through
+15 December. Continuous availability and workspace quota headroom remain
+unverified. No new resource, payment method or paid upgrade was added.
